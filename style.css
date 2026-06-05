@@ -1,0 +1,179 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: #010102;
+    color: #e2e8f0;
+    font-family: 'Orbitron', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#gameContainer {
+    position: relative;
+    width: 440px;
+    height: 640px;
+    border: 2px solid #0f0f14;
+    background-color: #020203;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.98);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    cursor: none;
+}
+
+#scoreBoard, #upgradeBoard {
+    position: absolute;
+    top: 25px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+#scoreBoard { left: 55px; color: #ffffff; text-shadow: 0 0 8px rgba(255,255,255,0.2); }
+#upgradeBoard { right: 55px; color: #ffff00; text-shadow: 0 0 8px rgba(255,255,0,0.2); }
+
+.screen {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: rgba(1, 1, 2, 0.98);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    z-index: 10;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.02);
+}
+
+h1 {
+    font-size: 2.1rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: #ffffff;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 6px;
+    color: #e11d48;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.selection-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    color: #475569;
+    align-self: flex-start;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+/* Меню карт */
+.map-selection {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.map-card {
+    flex: 1;
+    background: #09090d;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 14px 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.map-card h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #64748b;
+}
+
+.map-card.active { border-color: #ffffff; background: #111116; }
+.map-card.active h3 { color: #ffffff; }
+
+/* Меню сложности */
+.diff-selection {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+}
+
+.diff-btn {
+    flex: 1;
+    background: #09090d;
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 12px 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #475569;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+}
+
+.diff-btn.active { background: #1e1b4b; border-color: #6366f1; color: #a5b4fc; }
+#diffHard.active { background: #4c0519; border-color: #f43f5e; color: #fecdd3; }
+
+.death-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #e11d48;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px rgba(225, 29, 72, 0.5);
+}
+
+button {
+    background: #ffffff;
+    color: #010102;
+    border: 1px solid #ffffff;
+    padding: 16px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    width: 100%;
+}
+
+button:hover {
+    background: transparent;
+    color: #ffffff;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}

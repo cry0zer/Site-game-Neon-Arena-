@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Corridor: Overdrive Horror</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="440" height="640"></canvas>
+        
+        <div id="scoreBoard">SCORE: 0</div>
+        <div id="upgradeBoard">LIGHT LVL: 1</div>
+
+        <div id="startScreen" class="screen">
+            <h1>NEON ARENA</h1>
+            <p class="subtitle">ЭВОЛЮЦИЯ СТРАХА</p>
+            
+            <div class="selection-label">ЛОКАЦИЯ:</div>
+            <div class="map-selection">
+                <div class="map-card active" id="mapAsylum">
+                    <h3>БУНКЕР</h3>
+                </div>
+                <div class="map-card" id="mapColosseum">
+                    <h3>КОЛИЗЕЙ</h3>
+                </div>
+                <div class="map-card" id="mapSpaceship">
+                    <h3>КОСМОЛЕТ</h3>
+                </div>
+            </div>
+
+            <div class="selection-label">РЕЖИМ ВОСПРИЯТИЯ:</div>
+            <div class="diff-selection">
+                <div class="diff-btn" id="diffEasy">STALKER</div>
+                <div class="diff-btn active" id="diffNormal">SURVIVOR</div>
+                <div class="diff-btn" id="diffHard">NIGHTMARE</div>
+            </div>
+
+            <button id="startBtn">ЗАПУСТИТЬ СИСТЕМУ</button>
+        </div>
+
+        <div id="gameOverScreen" class="screen hidden">
+            <h2 class="death-title">СВЯЗЬ ПОТЕРЯНА</h2>
+            <p>ВЫЖИТО СЕКТОРОВ: <span id="finalScore">0</span></p>
+            <button id="restartBtn">В ВЫБОР ЛОКАЦИИ</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
